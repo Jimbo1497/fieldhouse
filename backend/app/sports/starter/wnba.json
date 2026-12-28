@@ -1,0 +1,272 @@
+{
+ "id": "wnba",
+ "sport": "Basketball",
+ "name": "WNBA",
+ "event_format": "teams",
+ "connector": {
+  "type": "table",
+  "source_name": "sportsdataverse (ESPN)",
+  "schedule_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_schedules/wnba_schedule_{season}.parquet",
+  "player_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_wnba_player_boxscores/player_box_{season}.parquet",
+  "injuries_url": "",
+  "schedule_map": {
+   "game_id": "id",
+   "date": "date",
+   "home": "home_id",
+   "away": "away_id",
+   "home_score": "home_score",
+   "away_score": "away_score",
+   "home_name": "home_display_name",
+   "away_name": "away_display_name",
+   "home_abbr": "home_abbreviation",
+   "away_abbr": "away_abbreviation",
+   "home_logo": "home_logo",
+   "away_logo": "away_logo",
+   "status": "status_type_name",
+   "venue": "venue_full_name"
+  },
+  "player_map": {
+   "game_id": "game_id",
+   "player_id": "athlete_id",
+   "player_name": "athlete_display_name",
+   "team": "team_id",
+   "position": "athlete_position_abbreviation"
+  },
+  "injuries_map": {},
+  "final_values": [
+   "STATUS_FINAL"
+  ],
+  "game_prefix_note": ""
+ },
+ "current_season": 2026,
+ "history_seasons": 3,
+ "season_spans": false,
+ "exposure": "min",
+ "player_stats": [
+  {
+   "key": "min",
+   "label": "Minutes",
+   "short": "MIN",
+   "column": "minutes",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "pts",
+   "label": "Points",
+   "short": "PTS",
+   "column": "points",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "reb",
+   "label": "Rebounds",
+   "short": "REB",
+   "column": "rebounds",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "ast",
+   "label": "Assists",
+   "short": "AST",
+   "column": "assists",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "tpm",
+   "label": "Three-pointers made",
+   "short": "3PM",
+   "column": "three_point_field_goals_made",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "stl",
+   "label": "Steals",
+   "short": "STL",
+   "column": "steals",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "blk",
+   "label": "Blocks",
+   "short": "BLK",
+   "column": "blocks",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "tov",
+   "label": "Turnovers",
+   "short": "TOV",
+   "column": "turnovers",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": false
+  },
+  {
+   "key": "fga",
+   "label": "Field goal attempts",
+   "short": "FGA",
+   "column": "field_goals_attempted",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "fgm",
+   "label": "Field goals made",
+   "short": "FGM",
+   "column": "field_goals_made",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "fta",
+   "label": "Free throw attempts",
+   "short": "FTA",
+   "column": "free_throws_attempted",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  }
+ ],
+ "team_stats": [
+  "reb",
+  "ast",
+  "tpm",
+  "tov"
+ ],
+ "advanced": [
+  {
+   "key": "ts",
+   "label": "True shooting",
+   "short": "TS%",
+   "formula": "pts / (2 * (fga + 0.44 * fta))",
+   "percent": true,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "efg",
+   "label": "Effective field goal",
+   "short": "eFG%",
+   "formula": "(fgm + 0.5 * tpm) / fga",
+   "percent": true,
+   "decimals": 1,
+   "higher_better": true
+  }
+ ],
+ "markets": [
+  {
+   "key": "pts",
+   "label": "Points",
+   "unit": "points",
+   "min_average": 7.0,
+   "positions": null,
+   "milestones": [
+    5.0,
+    8.0,
+    10.0,
+    12.0,
+    15.0,
+    18.0,
+    20.0,
+    25.0
+   ]
+  },
+  {
+   "key": "reb",
+   "label": "Rebounds",
+   "unit": "rebounds",
+   "min_average": 3.0,
+   "positions": null,
+   "milestones": [
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0
+   ]
+  },
+  {
+   "key": "ast",
+   "label": "Assists",
+   "unit": "assists",
+   "min_average": 2.0,
+   "positions": null,
+   "milestones": [
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0
+   ]
+  },
+  {
+   "key": "tpm",
+   "label": "Three-pointers",
+   "unit": "threes",
+   "min_average": 1.0,
+   "positions": null,
+   "milestones": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ]
+  }
+ ],
+ "position_groups": {
+  "PG": "G",
+  "SG": "G",
+  "SF": "F",
+  "PF": "F"
+ },
+ "position_labels": {
+  "G": "guards",
+  "F": "forwards",
+  "C": "centers"
+ },
+ "adjust_opponent": true,
+ "adjust_absences": true,
+ "horizon_days": 3,
+ "min_games": 8
+}

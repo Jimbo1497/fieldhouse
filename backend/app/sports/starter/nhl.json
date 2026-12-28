@@ -1,0 +1,307 @@
+{
+ "id": "nhl",
+ "sport": "Hockey",
+ "name": "NHL",
+ "event_format": "teams",
+ "connector": {
+  "type": "table",
+  "source_name": "sportsdataverse (NHL)",
+  "schedule_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_schedules/nhl_schedule_{season}.parquet",
+  "player_url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_player_boxscores/player_box_{season}.parquet",
+  "injuries_url": "",
+  "schedule_map": {
+   "game_id": "game_id",
+   "date": "game_time",
+   "home": "home_team_abbr",
+   "away": "away_team_abbr",
+   "home_score": "home_score",
+   "away_score": "away_score",
+   "home_name": "home_team_name",
+   "away_name": "away_team_name",
+   "status": "game_state",
+   "venue": "venue"
+  },
+  "player_map": {
+   "game_id": "game_id",
+   "player_id": "player_id",
+   "player_name": "player_name",
+   "team": "team_abbrev",
+   "position": "position"
+  },
+  "injuries_map": {},
+  "final_values": [
+   "OFF",
+   "FINAL"
+  ],
+  "game_prefix_note": ""
+ },
+ "current_season": 2027,
+ "history_seasons": 3,
+ "season_spans": true,
+ "exposure": "toi",
+ "player_stats": [
+  {
+   "key": "toi",
+   "label": "Time on ice",
+   "short": "TOI",
+   "column": "toi",
+   "parse": "clock",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "goals",
+   "label": "Goals",
+   "short": "G",
+   "column": "goals",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "assists",
+   "label": "Assists",
+   "short": "A",
+   "column": "assists",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "points",
+   "label": "Points",
+   "short": "P",
+   "column": "points",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "sog",
+   "label": "Shots on goal",
+   "short": "SOG",
+   "column": "shots_on_goal",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "hits",
+   "label": "Hits",
+   "short": "HIT",
+   "column": "hits",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "blocks",
+   "label": "Blocked shots",
+   "short": "BLK",
+   "column": "blocked_shots",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "ppg",
+   "label": "Power-play goals",
+   "short": "PPG",
+   "column": "power_play_goals",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "saves",
+   "label": "Saves",
+   "short": "SV",
+   "column": "saves",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "sa",
+   "label": "Shots against",
+   "short": "SA",
+   "column": "shots_against",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "ga",
+   "label": "Goals against",
+   "short": "GA",
+   "column": "goals_against",
+   "parse": "number",
+   "group": "Box score",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": false
+  }
+ ],
+ "team_stats": [
+  "sog",
+  "hits",
+  "blocks"
+ ],
+ "advanced": [
+  {
+   "key": "sh_pct",
+   "label": "Shooting percentage",
+   "short": "SH%",
+   "formula": "goals / sog",
+   "percent": true,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "sog60",
+   "label": "Shots per 60 minutes",
+   "short": "SOG/60",
+   "formula": "60 * sog / toi",
+   "percent": false,
+   "decimals": 1,
+   "higher_better": true
+  },
+  {
+   "key": "sv_pct",
+   "label": "Save percentage",
+   "short": "SV%",
+   "formula": "saves / sa",
+   "percent": true,
+   "decimals": 1,
+   "higher_better": true
+  }
+ ],
+ "markets": [
+  {
+   "key": "sog",
+   "label": "Shots on goal",
+   "unit": "shots",
+   "min_average": 1.5,
+   "positions": [
+    "F",
+    "D"
+   ],
+   "milestones": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+   ]
+  },
+  {
+   "key": "points",
+   "label": "Points",
+   "unit": "points",
+   "min_average": 0.5,
+   "positions": [
+    "F",
+    "D"
+   ],
+   "milestones": [
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "key": "goals",
+   "label": "Goals",
+   "unit": "goals",
+   "min_average": 0.3,
+   "positions": [
+    "F",
+    "D"
+   ],
+   "milestones": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "key": "assists",
+   "label": "Assists",
+   "unit": "assists",
+   "min_average": 0.35,
+   "positions": [
+    "F",
+    "D"
+   ],
+   "milestones": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "key": "hits",
+   "label": "Hits",
+   "unit": "hits",
+   "min_average": 1.2,
+   "positions": [
+    "F",
+    "D"
+   ],
+   "milestones": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ]
+  },
+  {
+   "key": "blocks",
+   "label": "Blocked shots",
+   "unit": "blocks",
+   "min_average": 1.0,
+   "positions": [
+    "F",
+    "D"
+   ],
+   "milestones": [
+    1.0,
+    2.0,
+    3.0
+   ]
+  }
+ ],
+ "position_groups": {
+  "C": "F",
+  "L": "F",
+  "R": "F"
+ },
+ "position_labels": {
+  "F": "forwards",
+  "D": "defensemen",
+  "G": "goaltenders"
+ },
+ "blank_position": "G",
+ "adjust_opponent": true,
+ "adjust_absences": true,
+ "horizon_days": 3,
+ "min_games": 8
+}

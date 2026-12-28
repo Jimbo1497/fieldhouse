@@ -1,0 +1,32 @@
+# Hosting on Render (render.com): New > Blueprint, then choose this repository. Render asks for the two values marked
+# sync: false. 2 GB of memory is needed because the models are trained on the server.
+services:
+  - type: web
+    name: fieldhouse
+    runtime: docker
+    plan: standard
+    region: ohio
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: SITE_PASSWORD
+        sync: false
+      - key: PROPLINE_API_KEY
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: ODDS_SECRET_KEY
+        generateValue: true
+      - key: REQUIRE_LOGIN
+        value: "true"
+      - key: TRAIN_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: DATA_DIR
+        value: /data
+      - key: DATABASE_URL
+        value: sqlite:////data/fieldhouse.db
